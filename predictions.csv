@@ -1,0 +1,2 @@
+file,filepath,predicted_food,confidence_pct,calories,protein_g,carbs_g,fat_g,fiber_g,serving_size,status
+images1.jpg,images1.jpg,fried_rice,96.68,330,7.5,45.0,13.0,2.2,1 plate (~200g),success

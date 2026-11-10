@@ -1,0 +1,23 @@
+version: "3.8"
+
+services:
+  food-ai-dashboard:
+    build: .
+    container_name: food-nutrition-ai
+    ports:
+      - "8501:8501"
+    environment:
+      - LOGMEAL_API_TOKEN=${LOGMEAL_API_TOKEN:-}
+    restart: unless-stopped
+
+  food-ai-api:
+    build: .
+    container_name: food-nutrition-api
+    ports:
+      - "5000:5000"
+    command: ["python", "server.py"]
+    environment:
+      - LOGMEAL_API_TOKEN=${LOGMEAL_API_TOKEN:-}
+      - PORT=5000
+    restart: unless-stopped
+
