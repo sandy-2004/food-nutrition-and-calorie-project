@@ -189,7 +189,7 @@ def _load_directory_checkpoint(model_dir: str):
             f_self._cache[key] = storage
             return storage
 
-    pkl_path = os.path.join(model_dir, "data.pkl")
+    pkl_path = os.path.join(model_dir, "data")
     with open(pkl_path, "rb") as f:
         return _DirectoryUnpickler(f).load()
 
